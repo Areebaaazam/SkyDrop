@@ -150,15 +150,6 @@ SkyDrop/
 └── docs/                                      # Technical notes and real application captures
 ```
 
-## Judge demonstration
-
-1. **0:00–0:40:** Open Flight Planning. Enable the labeled synthetic examples, inspect matching missions, apply the payload suggestion and show the confirmation gate.
-2. **0:40–1:25:** Open Judge Demo, prepare adaptive diversion and dispatch manually. Review the pause and approve the Summit route.
-3. **1:25–2:05:** In Comparison, jump to **Receipt**. Show the static stop and adaptive receipt without implying clinical acceptance.
-4. **2:05–3:00:** Let the judge change battery drain or lab availability in Stress Lab. Run the new scenario and explain the benchmark denominators and synthetic limits.
-
-[Full walkthrough](docs/DEMO.md)
-
 ## Testing and quality assurance
 
 The frozen production build (`27b50b4`) passed **90 Node tests**, **228 critical Chromium assertions**, and **100 production-build browser checks**. The Vite build passed with a size warning for the optional Three.js chunk. These are separate suites, not 418 unit tests. The repository workflow runs tests, builds the app, and checks the benchmark checksum on each push and pull request.

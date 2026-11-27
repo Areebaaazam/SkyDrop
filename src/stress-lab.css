@@ -1,0 +1,123 @@
+.stress-lab {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+
+.stress-title, .stress-actions, .stress-between {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.stress-between { justify-content: space-between; }
+.stress-title .btn { flex-shrink: 0; }
+.stress-lab .btn { min-height: 44px; }
+
+.stress-settings, .stress-timeline-body, .stress-lane-body, .stress-evidence {
+  display: grid;
+  gap: 12px;
+}
+.stress-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 16px 20px;
+  align-items: start;
+}
+.stress-fields fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.stress-fields legend { margin-bottom: 10px; padding: 0; font-weight: 650; }
+.stress-fields label small { color: var(--muted); font-weight: 450; font-variant-numeric: tabular-nums; }
+.stress-fields-pair label { align-content: start; }
+.stress-fields p, .stress-timeline-body > .muted, .stress-evidence p { font-size: .87rem; }
+.stress-fields-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.stress-flags { display: grid; }
+.app-shell .stress-fields .stress-toggle, .stress-option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.app-shell .stress-toggle input, .stress-option input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--blue);
+}
+
+.stress-route { display: flex; gap: 4px 6px; align-items: center; flex-wrap: wrap; }
+.stress-clock, .stress-metrics dd { font-family: var(--font-mono, monospace); }
+.stress-clock { color: var(--blue-ink); }
+.stress-scrub {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 8px;
+  padding: 8px 12px 0;
+  border-radius: 8px;
+  background: var(--console-raised, var(--paper));
+  color: var(--muted);
+  font-size: .86rem;
+}
+.stress-scrub input { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 36px; accent-color: var(--blue); }
+.stress-dirty { padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.stress-steps, .stress-evidence ul { margin: 0; padding: 0; list-style: none; }
+.stress-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.stress-steps .btn { padding-inline: 10px; font-size: .86rem; }
+.stress-steps .btn[aria-current=step] { border-color: var(--blue); background: var(--console-blue, var(--paper)); color: var(--blue-ink); }
+.app-shell .stress-approval { display: grid; gap: 4px; }
+
+.stress-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.stress-lane > .panel-head { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; }
+.stress-lane .panel-head p { margin: 0; }
+.stress-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 8px 12px;
+  margin: 0;
+}
+.stress-metrics > div { min-width: 0; }
+.stress-metrics dt { color: var(--muted); font-size: .81rem; }
+.stress-metrics dd { margin: 2px 0 0; font-size: .87rem; overflow-wrap: anywhere; }
+.stress-evidence { gap: 7px; }
+.stress-evidence h3 { font-size: 1.05rem; }
+.stress-candidate-list { margin: 3px 0 0; padding: 0; border: 0; min-width: 0; }
+.stress-candidate-list > legend { padding: 0 0 6px; color: var(--muted); font-size: .87rem; }
+.stress-candidate {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.stress-candidate:last-child { padding-bottom: 0; }
+.stress-rejection { color: var(--red); }
+.stress-review { color: var(--orange); }
+.stress-option { padding: 4px 8px; border: 1px solid var(--console-control, var(--line)); border-radius: 8px; font-weight: 650; }
+.stress-candidate[data-selected] .stress-option { border-color: var(--blue); background: var(--console-blue, var(--paper)); }
+.stress-candidate-evidence summary { padding-block: 7px; color: var(--blue-ink); cursor: pointer; font-size: .87rem; }
+.stress-candidate-evidence .stress-metrics { background: var(--console-raised, var(--paper)); padding: 10px; border-radius: 8px; }
+.stress-apply { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.stress-apply .notice { flex-basis: 100%; }
+
+.stress-scope { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.stress-scope p { max-width: 74ch; }
+.stress-scope p + p { margin-top: 4px; }
+.stress-scope strong { color: var(--ink); }
+
+@container (max-width: 810px) {
+  .stress-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 650px) {
+  .stress-lanes { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 540px) {
+  .stress-fields { grid-template-columns: minmax(0, 1fr); }
+  .stress-fields fieldset + fieldset { padding-top: 8px; border-top: 1px solid var(--line); }
+  .stress-fields legend { margin-bottom: 5px; padding-right: 8px; }
+  .stress-lab .stress-fields :is(input[type=number], select) { font-size: 1rem; }
+  .stress-actions .btn { padding-inline: 9px; }
+}

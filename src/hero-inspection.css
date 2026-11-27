@@ -1,0 +1,93 @@
+figure.drone-exhibit[data-view] .entrance-plate {
+  background: none;
+}
+
+figure.drone-exhibit[data-view] .entrance-plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 51% 42%, #213b57 0%, #15263b 36%, transparent 73%);
+  opacity: .48;
+}
+
+figure.drone-exhibit[data-view=ready] .entrance-plate::after {
+  left: 20%;
+  right: 17%;
+  top: 75%;
+  height: 15%;
+  background: radial-gradient(ellipse, #040a14ca, transparent 68%);
+  opacity: .75;
+}
+
+.drone-exhibit .plate-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #8bb1d523 1px, transparent 1px),
+              linear-gradient(#8bb1d523 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 66% 70% at 50% 49%, #000, transparent 83%);
+  opacity: .57;
+}
+
+.drone-exhibit .plate-lines {
+  color: #6687ac;
+  opacity: .43;
+}
+
+.drone-exhibit[data-inspecting=true] .plate-lines { opacity: .16; }
+.drone-exhibit[data-inspecting=true] .plate-grid { opacity: .32; }
+
+.drone-inspection {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 140ms var(--ease-sky), visibility 140ms;
+}
+
+.drone-exhibit[data-inspecting=true] .drone-inspection {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 70ms, 0ms;
+}
+
+.inspection-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #a6c5e7;
+}
+
+.inspection-leaders path { vector-effect: non-scaling-stroke; }
+
+.inspection-labels {
+  position: absolute;
+  inset: 5% 2%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: space-between;
+  align-items: center;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  color: #d9e6f6;
+  font: 550 clamp(.6875rem, 1vw, .8125rem)/1.2 var(--font-ui);
+}
+
+.inspection-labels li { max-width: 16ch; padding-inline: 2px; }
+
+@media (max-width: 690px) {
+  .drone-exhibit .plate-grid { background-size: 26px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drone-exhibit .drone-inspection { transition: none; }
+}

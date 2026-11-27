@@ -1,0 +1,25 @@
+name: Verify SkyDrop
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify original benchmark bytes
+        run: |
+          node scripts/benchmark.mjs --json > "$RUNNER_TEMP/skydrop-benchmark.json"
+          echo "0620186596405f1a1673d0167b7dc49225a8495d89f090d95c93f83be9a65c59  $RUNNER_TEMP/skydrop-benchmark.json" | sha256sum --check

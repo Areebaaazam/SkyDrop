@@ -1,0 +1,172 @@
+.comparison {
+  container-type: inline-size;
+  display: grid;
+  gap: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison .comparison-title { gap: 12px 24px; flex-wrap: wrap; }
+.comparison-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.comparison-controls .btn { white-space: nowrap; }
+
+.comparison-clock {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.comparison-scenario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 12px 16px;
+}
+
+.comparison-scenario p { display: grid; gap: 3px; }
+.comparison-scenario p > * { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.comparison-scenario p > span { color: var(--muted); font-size: .86rem; }
+.comparison-scenario p:last-child strong,
+.comparison-incident time {
+  font-family: var(--font-mono, monospace);
+}
+.comparison-scenario p:last-child strong { color: var(--blue-ink); }
+
+.comparison-steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: var(--console-raised, var(--paper));
+  border-top: 1px solid var(--line);
+}
+
+.comparison-steps li { min-width: 0; }
+.comparison-steps button {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: background-color var(--console-micro, 150ms ease-out);
+}
+.comparison-steps button:hover { color: var(--ink); background: var(--console-blue, transparent); }
+.comparison-steps button:focus-visible { outline-offset: -3px; }
+.comparison-steps button[aria-current=step] {
+  color: var(--ink);
+  background: var(--console-blue, transparent);
+  border-bottom-color: var(--blue);
+}
+
+.comparison-incident {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 16px;
+  align-items: baseline;
+  padding: 9px 16px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: .86rem;
+}
+.comparison-incident strong { margin-inline-start: .4em; }
+.comparison-incident[data-occurred=true] { color: var(--orange); background: var(--console-warning, var(--paper)); }
+.comparison-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.comparison-lanes,
+.comparison-decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.comparison-lane { display: grid; grid-template-rows: subgrid; grid-row: span 3; min-width: 0; }
+.comparison-lane-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 0 0 10px;
+}
+.comparison-lane-head h2 { font-size: 1.45rem; }
+.comparison-lane-head p { color: var(--muted); font-size: .9rem; }
+.comparison-lane .map-panel { align-self: stretch; }
+.comparison-lane .map-panel > .panel-head { display: none; }
+.app-shell .comparison-lane .map-cinematic.map-panel .map-canvas { height: auto; aspect-ratio: 800 / 440; }
+.app-shell .comparison-lane .map-legend { padding-inline: 12px; }
+.comparison-lane .map-legend i { flex-shrink: 0; }
+
+.comparison-readouts {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+}
+.comparison-readouts > div { padding: 8px 12px; background: var(--paper); min-width: 0; }
+.comparison-readouts dt { color: var(--muted); font-size: .82rem; }
+.comparison-readouts dd { margin-top: 2px; font-weight: 650; }
+.comparison-readouts > div:not(:nth-child(2)) dd { font-family: var(--font-mono, monospace); font-size: .9rem; }
+
+.comparison-evidence { border-top: 1px solid var(--line); padding-top: 16px; }
+.comparison-evidence h2 { font-size: 1.4rem; }
+.comparison-observation { margin-top: 6px; color: var(--muted); }
+.comparison-decisions { row-gap: 16px; margin-top: 12px; }
+.comparison-decision { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.comparison-decision h3 { font-size: 1.2rem; }
+.comparison-decision > p { margin-top: 6px; max-width: 65ch; }
+.comparison-energy { color: var(--muted); }
+.comparison-stop { color: var(--red); }
+.comparison-receipt { color: var(--green); }
+.comparison-candidates { padding: 0; margin-top: 12px; list-style: none; border-top: 1px solid var(--line); }
+.comparison-candidates li { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.comparison-candidates li[data-picked] { background: var(--console-blue, var(--paper)); }
+.comparison-candidates li > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; }
+.comparison-candidates p { font-size: .87rem; color: var(--muted); }
+
+.comparison-scope {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+}
+.comparison-scope p { max-width: 74ch; }
+.comparison-scope strong { color: var(--ink); }
+.comparison-scope a { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: var(--blue-ink); }
+
+@container (max-width: 680px) {
+  .comparison-lanes, .comparison-decisions { grid-template-columns: minmax(0, 1fr); }
+  .comparison-lanes { row-gap: 14px; }
+  .comparison-lane { display: block; }
+}
+
+@container (max-width: 470px) {
+  .comparison-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .comparison-scenario, .comparison-incident { padding-inline: 10px; }
+  .comparison-scenario { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
+  .comparison-scenario p:first-child { display: contents; }
+  .comparison-scenario p:first-child strong { grid-column: 1 / -1; }
+  .comparison-scenario p:last-child { justify-items: end; }
+  .comparison-controls .btn { padding-inline: 9px; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-steps button { transition: none; }
+}

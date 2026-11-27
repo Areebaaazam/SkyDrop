@@ -1,0 +1,35 @@
+:root{--sky-bg:#08111f;--sky-graphite:#1a1f27;--sky-text:#f4f7fb;--sky-blue:#3b82f6;--identity-highlight:#60a5fa;--motion-press:150ms;--motion-enter:420ms;--motion-feature:610ms;--motion-step:50ms}
+.entrance-brand strong{font-size:23px;letter-spacing:-.035em;font-weight:650}
+.entrance-brand img,.app-shell .brand img{object-fit:contain}
+.entrance-primary{color:var(--sky-bg)}
+.entrance-mode::before{background:var(--identity-highlight)}
+.sequence-number,.drone-exhibit figcaption i{color:var(--identity-highlight)}
+.entrance-hero{position:relative;isolation:isolate}
+.entrance-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 57% 75% at 79% 43%,#142b45,transparent 75%)}
+figure.drone-exhibit[data-view] .entrance-plate{background-color:transparent}
+figure.drone-exhibit[data-view] .entrance-plate::before{background:radial-gradient(ellipse at 58% 47%,#2b50705c,transparent 68%)}
+.drone-exhibit .plate-lines{mask-image:radial-gradient(ellipse 55% 64% at 50% 50%,#000 48%,transparent 96%)}
+.drone-exhibit .drone-canvas{z-index:1}
+.entrance-plate .drone-still{width:100%;height:100%;mask-image:radial-gradient(ellipse 63% 65% at 50% 48%,#000 59%,transparent 88%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-composite:intersect}
+.topbar-actions{display:flex;align-items:center;gap:clamp(8px,1.8vw,22px);min-width:0}
+.back-to-skydrop{display:inline-flex;align-items:center;gap:6px;min-height:38px;white-space:nowrap;color:var(--sky-text);font-size:12px;text-decoration:none}
+.back-to-skydrop svg{flex:none;color:var(--identity-highlight)}
+.app-shell{--console-focus:var(--identity-highlight)}
+.entrance :focus-visible,.app-shell .workspace:focus-visible{outline:2px solid var(--identity-highlight);outline-offset:3px}
+.entrance h1:focus,.app-shell .workspace:focus{outline:none}
+.app-shell .sidebar nav a{transition:background-color var(--motion-press) var(--ease-sky),border-color var(--motion-press) var(--ease-sky),color var(--motion-press) var(--ease-sky)}
+.recovery-hold-text{color:var(--ink);font-size:.875rem;margin:0}
+.route-loading{padding:1.25rem;color:var(--muted);border-block-start:1px solid var(--line)}
+@media(hover:hover) and (pointer:fine){.back-to-skydrop:hover,.entrance-secondary:hover,.entrance-skip:hover{color:var(--identity-highlight);text-decoration:underline}}
+@media(max-width:690px){.entrance-brand strong{font-size:19px}.back-to-skydrop{min-height:44px;font-size:11px;gap:3px}.back-to-skydrop svg{width:12px}.topbar-actions{gap:7px}.app-shell .topbar .breadcrumb{min-width:0;font-size:0;gap:0}.app-shell .topbar .breadcrumb svg{display:none}.app-shell .topbar .breadcrumb strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.entrance-hero::before{background:radial-gradient(ellipse 75% 41% at 50% 69%,#142b45,transparent 83%)}}
+@media(prefers-reduced-motion:no-preference){
+  .app-shell .workspace .page-title{animation:sky-enter var(--motion-enter) var(--ease-sky)}
+  .workspace:not([data-page='2']) .split,.workspace:not([data-page='2']) .records{animation:sky-enter var(--motion-enter) var(--ease-sky)}
+  .entrance-copy{animation:sky-enter var(--motion-feature) var(--ease-sky)}
+  .entrance-figure{animation:sky-enter var(--motion-feature) var(--ease-sky) var(--motion-step) both}
+  .map-routes [data-route='approved']{animation:sky-route-confirmed 320ms var(--ease-sky)}
+  .planning-intelligence [data-payload='estimated']{animation:sky-route-confirmed 250ms var(--ease-sky)}
+}
+@keyframes sky-enter{from{opacity:.84;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sky-route-confirmed{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.app-shell .sidebar nav a{transition:none}}

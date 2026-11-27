@@ -1,0 +1,925 @@
+/* Console chrome and work surfaces. The atlas artwork lives in FlightMap. */
+.app-shell {
+  --console-ground: var(--sky-bg);
+  --console-panel: var(--sky-surface);
+  --console-raised: var(--sky-elevated);
+  --blue: var(--sky-blue);
+  --green: var(--sky-teal);
+  --ink: var(--sky-text);
+  --muted: var(--sky-secondary);
+  --orange: var(--sky-warning);
+  --red: var(--sky-critical);
+  --blue-ink: color-mix(in srgb, var(--blue) 63%, var(--ink));
+  --line: var(--sky-line);
+  --console-control: color-mix(in srgb, var(--muted) 63%, var(--console-panel));
+  --console-blue: color-mix(in srgb, var(--blue) 13%, var(--console-panel));
+  --console-green: color-mix(in srgb, var(--green) 10%, var(--console-panel));
+  --console-warning: color-mix(in srgb, var(--orange) 11%, var(--console-panel));
+  --console-danger: color-mix(in srgb, var(--red) 12%, var(--console-panel));
+  --console-gutter: 36px;
+  --console-inset: 20px;
+  --console-micro: 150ms var(--ease-sky, ease-out);
+  --console-focus: var(--green);
+  --paper: var(--console-panel);
+  --rail: var(--console-panel);
+  --radius: 12px;
+
+  grid-template-columns: 224px minmax(0, 1fr);
+  background: var(--console-ground);
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: var(--font-ui, system-ui, sans-serif);
+  accent-color: var(--blue);
+}
+
+.app-shell ::selection {
+  background: var(--green);
+  color: var(--console-ground);
+}
+
+.app-shell :focus-visible {
+  outline: 2px solid var(--console-focus);
+  outline-offset: 3px;
+}
+
+.app-shell .skip {
+  background: var(--console-raised);
+  color: var(--ink);
+  border: 1px solid var(--console-focus);
+  border-radius: 8px;
+}
+
+/* Navigation rail and environment header */
+.app-shell .sidebar {
+  overflow-y: auto;
+  padding: 28px 16px 19px;
+  border-inline-end: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.app-shell .brand {
+  margin: 0 6px 39px;
+}
+
+.app-shell .brand strong {
+  color: var(--ink);
+  font: 700 1.62rem/1.03 var(--font-display, sans-serif);
+  letter-spacing: -.035em;
+}
+
+.app-shell .brand small,
+.app-shell .nav-label,
+.app-shell .sidefoot small {
+  color: var(--muted);
+}
+
+.app-shell .nav-label {
+  margin-inline: 11px;
+  font-size: .74rem;
+  letter-spacing: .12em;
+}
+
+.app-shell .sidebar nav a {
+  min-height: 46px;
+  margin-bottom: 5px;
+  border: 1px solid transparent;
+  font-size: .91rem;
+  font-weight: 550;
+}
+
+.app-shell .sidebar nav a[aria-current=page] {
+  color: var(--ink);
+  background: var(--console-blue);
+  border-color: color-mix(in srgb, var(--blue) 33%, var(--console-panel));
+  font-weight: 650;
+}
+
+.app-shell .sidebar nav a[aria-current=page] svg {
+  color: var(--blue-ink);
+}
+
+.app-shell .nav-dot,
+.app-shell .sim-tag > span {
+  color: var(--green);
+}
+
+.app-shell .sidefoot {
+  border-color: var(--line);
+}
+
+.app-shell .sidefoot .sim-symbol {
+  background: var(--console-raised);
+  color: var(--green);
+}
+
+.app-shell .sidefoot strong {
+  color: var(--ink);
+}
+
+.app-shell .topbar {
+  height: 58px;
+  padding-inline: var(--console-gutter);
+  background: var(--console-ground);
+  font-size: .88rem;
+}
+
+.app-shell .breadcrumb {
+  gap: 10px;
+}
+
+.app-shell .breadcrumb strong {
+  font-weight: 600;
+}
+
+.app-shell .sim-tag {
+  border: 1px solid color-mix(in srgb, var(--green) 24%, var(--console-panel));
+  border-radius: 6px;
+  padding: 5px 9px;
+  background: var(--console-green);
+  color: var(--green);
+  font-size: .76rem;
+  font-weight: 600;
+}
+
+/* Page rhythm, shared panels and data readouts */
+.app-shell .workspace {
+  max-width: 1530px;
+  padding: 26px var(--console-gutter) 24px;
+  gap: 18px;
+}
+
+@media (min-width: 691px) {
+  .app-shell .workspace:has(.overview-grid) {
+    gap: 15px;
+  }
+}
+
+.app-shell .workspace > *,
+.app-shell .stack > * {
+  min-width: 0;
+}
+
+.app-shell .page-title {
+  margin: 0 0 2px;
+}
+
+.app-shell :is(h1, h2, h3, .specialist-title, .recovery-candidate h4) {
+  font-family: var(--font-display, sans-serif);
+}
+
+.app-shell .page-title h1 {
+  font-size: 2.72rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.app-shell .page-title p {
+  margin-top: 8px;
+  max-width: 72ch;
+}
+
+.app-shell .panel-head {
+  padding: 13px var(--console-inset) 14px;
+  min-height: 58px;
+}
+
+.app-shell .panel-head > div:first-child {
+  min-width: 0;
+}
+
+.app-shell .panel-head h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -.024em;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .panel-head > div > p {
+  max-width: 72ch;
+  margin-top: 3px;
+}
+
+.app-shell .panel-head:has(.text-btn) {
+  padding-block: 8px;
+}
+
+.app-shell :is(.section-body, .queue-body, .sensor, .list-empty) {
+  padding-inline: var(--console-inset);
+}
+
+.app-shell .section-body {
+  padding-block: 18px;
+}
+
+.app-shell .stack {
+  gap: 16px;
+}
+
+.app-shell .split {
+  grid-template-columns: minmax(0, 2.13fr) minmax(286px, 1fr);
+  gap: 18px;
+}
+
+.app-shell .mission-log .split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-shell .workspace-foot {
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0;
+  font-size: .79rem;
+}
+
+.app-shell :is(.metric strong, .route-stats strong, .sensor-value, .sensor-axis, .progress-line span, time,
+  .row-link, .aircraft strong, .queue-body .specs dd, .monitor-body .specs dd, input[type=number],
+  .recovery-candidate dd, .benchmark-delivery strong, .benchmark-outcome-counts dd, .benchmark-table td) {
+  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell .metrics {
+  background: var(--console-panel);
+}
+
+.app-shell .metric {
+  min-height: 76px;
+  padding: 12px 16px;
+  gap: 12px;
+}
+
+.app-shell .metric-icon {
+  width: 24px;
+  height: 24px;
+  align-self: start;
+  margin-top: 1px;
+}
+
+.app-shell .metric-label {
+  font-size: .82rem;
+  font-weight: 560;
+  line-height: 1.25;
+}
+
+.app-shell .metric strong {
+  margin-top: 4px;
+  font-size: 1.96rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.app-shell .judge-demo {
+  background: var(--console-ground);
+}
+
+.app-shell .judge-demo summary {
+  padding: 11px var(--console-inset);
+  border-radius: inherit;
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.app-shell .judge-demo summary::marker {
+  color: var(--muted);
+}
+
+.app-shell .demo-grid {
+  gap: 16px;
+}
+
+/* Controls and semantic colors: washes behind text, saturated strokes on plots. */
+.app-shell .btn {
+  min-height: 42px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+.app-shell .btn:active:not(:disabled) {
+  filter: none;
+  background: var(--console-blue);
+  color: var(--ink);
+}
+
+.app-shell .primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--console-ground);
+}
+
+.app-shell .primary:active:not(:disabled) {
+  background: var(--blue-ink);
+  color: var(--console-ground);
+}
+
+.app-shell .secondary {
+  border-color: var(--console-control);
+  background: var(--console-raised);
+  color: var(--ink);
+}
+
+.app-shell .btn:disabled {
+  background: var(--console-panel);
+  border-color: var(--line);
+  color: var(--muted);
+  opacity: 1;
+}
+
+.app-shell .badge {
+  border-radius: 5px;
+  font-size: .77rem;
+  font-weight: 600;
+}
+
+.app-shell :is(.blue, .map-badge) {
+  background: var(--console-blue);
+  color: var(--blue-ink);
+}
+
+.app-shell .green {
+  background: var(--console-green);
+  color: var(--green);
+}
+
+.app-shell :is(.orange, .map-badge.orange, .notice.warning) {
+  background: var(--console-warning);
+  color: var(--orange);
+}
+
+.app-shell :is(.red, .map-badge.red, .notice.danger) {
+  background: var(--console-danger);
+  color: var(--red);
+}
+
+.app-shell .neutral {
+  background: var(--console-raised);
+  color: var(--muted);
+}
+
+.app-shell .metric .metric-icon {
+  background: transparent;
+}
+
+.app-shell .notice {
+  padding: 11px 13px;
+}
+
+.app-shell .form {
+  gap: 14px;
+}
+
+.app-shell .form label {
+  gap: 6px;
+  color: var(--ink);
+  font-size: .87rem;
+  font-weight: 550;
+}
+
+.app-shell .form :is(input, select) {
+  min-height: 44px;
+  padding-inline: 10px;
+  color: var(--ink);
+  background: var(--console-ground);
+  border-color: var(--console-control);
+  caret-color: var(--green);
+}
+
+.app-shell .form input::placeholder {
+  color: var(--muted);
+}
+
+.app-shell .form input:user-invalid {
+  border-color: var(--red);
+}
+
+.app-shell :is(.btn, .sidebar nav a, .map-controls button, summary, .form input, .form select, .table-wrap tbody tr) {
+  transition: background-color var(--console-micro), border-color var(--console-micro), color var(--console-micro);
+}
+
+.app-shell summary {
+  touch-action: manipulation;
+}
+
+.app-shell .sidebar nav a:not([aria-current]):active,
+.app-shell .judge-demo summary:active {
+  background: var(--console-raised);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-shell .sidebar nav a:not([aria-current]):hover {
+    background: var(--console-raised);
+    color: var(--ink);
+  }
+
+  .app-shell .primary:not(:disabled):hover {
+    background: color-mix(in srgb, var(--blue) 79%, var(--ink));
+  }
+
+  .app-shell .secondary:not(:disabled):hover {
+    border-color: var(--blue-ink);
+    background: var(--console-blue);
+  }
+
+  .app-shell .map-controls button:not(:disabled):hover {
+    background: var(--console-blue);
+    color: var(--blue-ink);
+  }
+
+  .app-shell :is(.form input, .form select):not(:disabled, :user-invalid):hover {
+    border-color: var(--blue-ink);
+  }
+
+  .app-shell .judge-demo summary:hover,
+  .app-shell .table-wrap tbody tr:not([data-selected=true]):hover {
+    background: var(--console-raised);
+  }
+
+  .app-shell :is(.earlier-assessment, .benchmark-choices) summary:hover {
+    color: var(--ink);
+  }
+}
+
+/* Atlas framing and adjacent fleet work area */
+@media (min-width: 1280px) {
+  .app-shell .map-cinematic.map-panel .map-canvas {
+    height: clamp(390px, 50vw - 250px, 470px);
+    aspect-ratio: auto;
+  }
+}
+
+.app-shell .map-controls {
+  top: 13px;
+  right: 13px;
+  background: var(--console-panel);
+  border-color: var(--console-control);
+  border-radius: 7px;
+}
+
+.app-shell .map-controls button {
+  width: 38px;
+  height: 36px;
+  color: var(--ink);
+}
+
+.app-shell .map-controls button + button {
+  border-top-color: var(--line);
+}
+
+.app-shell .map-controls button:focus-visible {
+  outline-offset: -3px;
+}
+
+.app-shell .map-controls button:active:not(:disabled) {
+  background: var(--console-raised);
+}
+
+.app-shell .map-stamp {
+  background: var(--console-ground);
+  color: var(--muted);
+  font-family: var(--font-mono, monospace);
+  letter-spacing: .075em;
+}
+
+.app-shell .map-legend {
+  gap: 7px 16px;
+  min-height: 46px;
+  padding: 8px var(--console-inset);
+  border-top: 1px solid var(--line);
+  font-size: .83rem;
+}
+
+.app-shell .map-legend .legend-route,
+.app-shell .map-legend .legend-completed,
+.app-shell .legend-pickup {
+  background: var(--blue-ink);
+}
+
+.app-shell .map-legend .legend-zone {
+  background: var(--console-danger);
+  border-color: var(--red);
+}
+
+.app-shell .map-legend .legend-blocked {
+  border-top-color: var(--red);
+}
+
+.app-shell .legend-lab,
+.app-shell .map-legend .legend-approved {
+  background: var(--green);
+}
+
+.app-shell .map-legend .legend-original {
+  background: transparent;
+  border-top-color: var(--muted);
+}
+
+.app-shell .map-legend .legend-proposal,
+.app-shell .map-legend .legend-proposed-site {
+  border-color: var(--orange);
+}
+
+.app-shell .map-legend .legend-applied-site {
+  border-color: var(--green);
+}
+
+.app-shell .queue-body {
+  padding-block: 18px 20px;
+}
+
+.app-shell .aircraft {
+  gap: 10px;
+  min-height: 65px;
+  padding: 10px 11px;
+  background: var(--console-raised);
+  border-radius: 8px;
+}
+
+.app-shell .aircraft-icon {
+  background: var(--console-panel);
+  color: var(--blue-ink);
+}
+
+.app-shell .aircraft .badge {
+  background: var(--console-panel);
+}
+
+.app-shell .aircraft small {
+  overflow-wrap: anywhere;
+}
+
+.app-shell .specs dd {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.app-shell .queue-body .specs {
+  margin-top: 13px;
+}
+
+.app-shell .queue-body .specs > div {
+  padding-block: 13px;
+}
+
+.app-shell .queue-action {
+  padding-top: 22px;
+}
+
+.app-shell .queue-action p {
+  max-width: 39ch;
+  margin-bottom: 12px;
+}
+
+/* Operational records, charts and decision states */
+.app-shell .table-wrap th,
+.app-shell .table-wrap td {
+  padding-inline: var(--console-inset);
+}
+
+.app-shell .table-wrap thead th {
+  padding-block: 10px;
+  background: var(--console-raised);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.app-shell .table-wrap tbody th {
+  font-weight: 600;
+}
+
+.app-shell .table-wrap tr[data-selected=true] {
+  background: var(--console-blue);
+}
+
+.app-shell .list-empty svg,
+.app-shell .big-empty svg {
+  color: var(--blue-ink);
+}
+
+.app-shell .big-empty {
+  gap: 11px;
+  padding: 32px var(--console-inset);
+}
+
+.app-shell .big-empty h2 {
+  font-size: 1.38rem;
+}
+
+.app-shell .route-stats strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -.018em;
+}
+
+.app-shell :is(progress, .benchmark-track, .benchmark-outcome-track) {
+  background: var(--console-raised);
+}
+
+.app-shell progress::-webkit-progress-bar {
+  background: var(--console-raised);
+}
+
+.app-shell .benchmark-track > span[data-policy=static] {
+  background: var(--muted);
+}
+
+.app-shell .benchmark-toolbar {
+  padding-block: 16px;
+}
+
+.app-shell .benchmark-outcomes {
+  min-width: 0;
+}
+
+.app-shell .benchmark-outcome-counts dd {
+  font-size: .8rem;
+}
+
+.app-shell :is(.benchmark-preflight, .telemetry-key, .timeline) {
+  padding-inline: var(--console-inset);
+}
+
+.app-shell .sensor-value {
+  font-weight: 600;
+}
+
+.app-shell .sensor-axis {
+  font-size: .78rem;
+}
+
+.app-shell .sensor-axis-line,
+.app-shell .sensor-bound {
+  stroke: var(--console-control);
+}
+
+.app-shell .sensor-bounds i {
+  border-top-color: var(--console-control);
+}
+
+.app-shell .sensor-pause {
+  fill: var(--console-warning);
+}
+
+.app-shell .telemetry-key-pause {
+  background: var(--console-warning);
+  border-color: var(--orange);
+}
+
+/* Existing chart presentation attributes predate the console palette. */
+.app-shell .sensor-chart > path[stroke="#3068dc"] {
+  stroke: var(--blue-ink);
+}
+
+.app-shell .sensor-chart > circle[fill="#3068dc"] {
+  fill: var(--blue-ink);
+}
+
+.app-shell .sensor-chart > circle[fill="#b43e34"] {
+  fill: var(--red);
+}
+
+.app-shell .custody-summary {
+  background: var(--console-raised);
+}
+
+.app-shell .specialist {
+  gap: 6px;
+  padding: 12px;
+  background: var(--console-ground);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .intelligence-grid {
+  gap: 10px;
+}
+
+.app-shell .intelligence-grid .badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.app-shell .recovery-incident {
+  padding: 14px var(--console-inset);
+  background: var(--console-warning);
+  border-color: color-mix(in srgb, var(--orange) 35%, var(--console-panel));
+}
+
+.app-shell .recovery-incident[data-state=stopped] {
+  background: var(--console-danger);
+  border-color: color-mix(in srgb, var(--red) 35%, var(--console-panel));
+}
+
+.app-shell .recovery-incident:is([data-state=applied], [data-state=stale]) {
+  background: var(--console-panel);
+  border-color: var(--line);
+}
+
+.app-shell .recovery-lead {
+  background: var(--console-blue);
+  border-radius: 8px;
+}
+
+.app-shell .recovery-lead[data-state=stopped] {
+  background: var(--console-danger);
+}
+
+.app-shell .recovery-lead[data-state=stale] {
+  background: var(--console-raised);
+}
+
+.app-shell .recovery-lead h3:focus {
+  outline-color: var(--console-focus);
+}
+
+.app-shell .recovery-candidate[data-recommended=true] {
+  background: var(--console-blue);
+  border-color: color-mix(in srgb, var(--blue) 44%, var(--console-panel));
+}
+
+.app-shell .recovery-candidate[data-selected=true] {
+  border-color: var(--blue-ink);
+}
+
+.app-shell .recovery-candidate dd {
+  white-space: normal;
+}
+
+@media (max-width: 1120px) {
+  .app-shell {
+    --console-gutter: 24px;
+    grid-template-columns: 191px minmax(0, 1fr);
+  }
+
+  .app-shell .sidebar {
+    padding-inline: 11px;
+  }
+
+  .app-shell .split {
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr);
+    gap: 14px;
+  }
+
+  .app-shell .metric {
+    padding-inline: 11px;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+
+  .app-shell .sidebar {
+    padding-inline: 8px;
+  }
+
+  .app-shell .brand {
+    margin-inline: 0;
+  }
+
+  .app-shell .page-title h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 690px) {
+  .app-shell {
+    --console-gutter: 15px;
+    --console-inset: 14px;
+  }
+
+  .app-shell .sidebar {
+    overflow: visible;
+    padding: calc(12px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .app-shell .brand {
+    margin: 0 4px 9px;
+  }
+
+  .app-shell .brand strong {
+    font-size: 1.4rem;
+  }
+
+  .app-shell .sidebar nav a {
+    min-height: 50px;
+    font-size: .77rem;
+  }
+
+  .app-shell .sidebar nav a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .app-shell .topbar {
+    height: 45px;
+    padding-inline: max(var(--console-gutter), env(safe-area-inset-left)) max(var(--console-gutter), env(safe-area-inset-right));
+  }
+
+  .app-shell .breadcrumb {
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .app-shell .breadcrumb svg {
+    flex: none;
+  }
+
+  .app-shell .workspace {
+    padding: 19px max(var(--console-gutter), env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(var(--console-gutter), env(safe-area-inset-left));
+    gap: 14px;
+  }
+
+  .app-shell .page-title {
+    gap: 13px;
+  }
+
+  .app-shell .page-title h1 {
+    font-size: 2.15rem;
+  }
+
+  .app-shell .page-title p {
+    margin-top: 6px;
+  }
+
+  .app-shell :is(.split, .mission-log .split) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell .metric {
+    min-height: 65px;
+    padding: 9px 8px;
+  }
+
+  .app-shell .metric-icon {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+  }
+
+  .app-shell .metric-label {
+    font-size: .75rem;
+  }
+
+  .app-shell .metric strong {
+    font-size: 1.55rem;
+  }
+
+  .app-shell .btn {
+    min-height: 44px;
+  }
+
+  .app-shell .map-controls {
+    top: 9px;
+    right: 9px;
+  }
+
+  .app-shell .map-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-shell .map-legend {
+    gap: 6px 12px;
+    padding-block: 9px;
+    font-size: .85rem;
+  }
+
+  .app-shell .benchmark-table :is(th, td) {
+    padding-inline: 8px;
+  }
+
+  .app-shell .benchmark-choices summary {
+    padding-block: 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-shell .metric-icon {
+    display: none;
+  }
+
+  .app-shell .sidebar nav a {
+    font-size: .72rem;
+  }
+
+  .app-shell .benchmark-outcome-counts > div {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell {
+    --console-micro: 0ms;
+  }
+
+  .app-shell .drone-marker {
+    transition: none;
+  }
+}

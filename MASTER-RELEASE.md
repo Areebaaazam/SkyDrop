@@ -1,0 +1,50 @@
+# SkyDrop — master release candidate
+
+**Preview:** https://techrookies.nextlevel.ae/skydrop-master/  
+**Fallback (unchanged):** https://techrookies.nextlevel.ae/skydrop-intelligence/  
+**Baseline:** `c21bfc7`, tag `skydrop-master-base`. **Branch:** `release/master-audit`. The deployed `checkpoint.txt` identifies the exact commit. The fallback and the candidate share the same browser origin on this host. Use a separate browser profile to rehearse if you need an empty history.
+
+## Windows startup
+
+Install Node.js 22 LTS (22.12 or later supported). Extract the source ZIP, open PowerShell in its `SkyDrop` folder, and run:
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open http://localhost:4000/. `npm.cmd test` runs the unit suite; `npm.cmd run build` emits the static build. Do not open `index.html` as a local file. For this publish prefix use `npm.cmd run build -- --base=/skydrop-master/`. No account, backend, credentials, or patient details needed.
+
+## Audit, architecture and changes
+
+- **Client:** React/Vite with hash navigation. The application routes were reviewed from entrance through Overview, Planning, Monitoring, Samples, History, Benchmark, Comparison, Replay, Stress Lab and Judge Demo. Open requests now remain reachable, Stress Lab is in the workspace navigation, and History can filter finished flights. The entrance remembers only recognized workspace routes. Loading states distinguish slow optional chunks from a failed view.
+- **Presentation:** [Design system](DESIGN.md), approved emblem and aircraft, sharper evidence hierarchy and an immediately readable static/adaptive delivery chart. Route headings and hero use CSS entrance motion; estimated payload and approved map routes get short visual cues. Critical recovery content remains immediate; nothing about time, position, or authorization is animated by the decision engine. Reduced motion keeps the same controls and data.
+- **Simulation:** The in-browser adapter validates requests, then four deterministic specialists and a hard-constraint resolver govern route, reserve, sample review, and logistics. Operators explicitly dispatch and authorize the selected recovery. The open-request queue, incident handling, and replay were improved without changing the accepted experimental outputs. A destination closure now targets the actual active laboratory after diversion. Both map views render the same simulated state; the isometric atlas is not a photogrammetric reconstruction. Replay remains read-only and identifies saved summaries separately from evidence known at the selected event.
+- **Experiments:** Benchmark runs in a worker; the browser stays responsive and can export the same result as the CLI, including the sensitivity cases. Stress Lab remains in isolated memory with manual or clearly labeled scripted approval. Its configurable capability, deadline and availability rules apply at recovery review; do not interpret them as launch clearance. The lab outcome export includes the pinned configuration and saved proposal evidence.
+- **Intelligence:** Same specimen and shared endpoint; ranks neighbors by categorical and normalized route features, then takes a weighted median over 2–5 matches. Only eligible operator records with a confirmed, uncomplicated simulated receipt contribute. Nine opt-in seeds substitute for operator history and are excluded from retrospective evaluation. Limits are configured or expressly saved and are never learned from sensors. Evaluation orders evidence by *receipt*, not arrival. QA fixture (not user performance): 5 records, 3 held-out targets; **0.1367 kg KNN MAE vs 0.1233 kg median MAE**. No external model or credentials.
+- **Cleanup:** Archived the unused old logo and concept image plus provenance in `design/archive/`, outside the public payload. Kept the active Precision identity, brand gallery, and source art. No dependency added, replaced, or removed. See `changed-files.txt` for the exact manifest.
+
+## Defensive security review
+
+The public static build has no server, account system, medical data interface or aircraft connection. The trusted release assets, untrusted form inputs, untrusted browser records, and isolated experiments are distinct boundaries. React uses text rendering for record labels; no HTML injection API, dynamic code evaluation, real-data import or external AI service is used by the app. JSON downloads are synthetic by design. Do not enter personal information.
+
+- Shared v1 mission schema checks nested recovery evidence and saved assessments on live load, write and replay. Invalid data fails closed without overwriting existing bytes; valid legacy review state is migrated when read. Early manual recovery review cannot invalidate a prepared incident. Regression tests cover invalid schema, preserved legacy data and no destructive writes. Invalid recommendation-memory entries are filtered individually; profile provenance and per-draft opt-in are checked.
+- Production emits an enforced **HTML meta CSP** using same-origin scripts/styles/fonts/workers, with inline executable scripts, object embeds and native form submissions disallowed, plus a `no-referrer` meta policy. The deployed host redirects HTTP to HTTPS. These are not custom response headers. `frame-ancestors`, `X-Content-Type-Options`, HSTS and `Permissions-Policy` are not configured by the static publisher and must not be claimed. The production browser checks exercised the worker, assets, form handling, replay and export under the CSP.
+- `npm audit` reported **0 known advisories** for the installed dependency graph at release. This is not proof of no vulnerabilities. Storage is not authenticated, encrypted, or tamper-proof. There is no write locking across tabs, cross-device backup, or per-record recovery for a corrupt mission store; operate in one tab. Same-origin paths are not isolation. A real deployment would need an independent reviewed backend and origin, data minimization, identity and authorization, auditable storage, threat monitoring and platform headers. Any connection to real aircraft or clinical systems requires separately authorized engineering, validation and oversight.
+
+## Evidence and remaining limits
+
+- **89 Node tests**, successful Vite production build, **204 existing Playwright assertions**, and **100 additional production-build browser checks**. The route matrix covered 1920×1080, 1440×900, 1366×768, 1024×768, 768×1024, 390×844 and 360×800. Verified navigation, reduced-motion paths, real WebGL success and forced fallback, pending and approved recovery route parity, receipt and review behavior, replay isolation, manual Stress Lab approval, learning after refresh, and benchmark export. Simulation tests cover preflight, return, stop, lab capability, deadline and medical excursions. These checks are not an exhaustive control matrix or formal accessibility certification. Physical devices, non-Chromium browsers and screen readers were not available.
+- **Benchmark:** 336 pairs, 252 initially feasible per policy, 99 static and 129 adaptive simulated deliveries. **30 additional deliveries, 30.30% relative gain**. Browser and CLI export SHA-256 match the original: `0620186596405f1a1673d0167b7dc49225a8495d89f090d95c93f83be9a65c59`. The separate extended Stress Lab fixture is not pooled with this denominator. All outcomes depend on synthetic assumptions.
+- **Performance:** software-backed Chromium at 1440×900 DPR 1: **46 → 22 draw calls**, same 8,872 triangles and default 628×461 drawing buffer. Shipped moving FPS stays about **29–30** under the software cap. An uncapped diagnostic (not shipped) rose from **40–42 to 48–51 FPS**, with presented frame-gap p95 falling from about **50 to 33 ms**. Rendering sleeps once the exhibit settles, offscreen, or in hidden tabs. No hardware-GPU, energy, physical-device, or field Core Web Vitals claims. Worker benchmark ran in about **2.1 s** end to end in the local browser QA. Build entry JavaScript is about **117 kB gzip**, optional Three.js about **137 kB gzip**. Vite still warns about that chunk's uncompressed size.
+- **Limitations:** only latest saved recovery proposal and approved leg are guaranteed available for older records. The console keeps the last rule-based assessment snapshot after diversion; later sensor flags and stop state are up to date, but the saved assessment should not be read as a live reassessment. Several older stylesheet layers remain rather than replacing accepted behavior. No physical photogrammetry asset was available, and no claim is made about real geography, airworthiness, medical performance, or regulatory approval.
+
+## Three-minute judge run
+
+1. **0:00–0:20** — Open the entrance. Toggle **Inspect payload** if 3D is loaded, and say which parts are conceptual. Under reduced motion or on mobile, use the still or enable 3D explicitly.
+2. **0:20–1:00** — Open **Judge Demo → Prepare adaptive diversion**, evaluate and manually dispatch. At T+5, show the paused map, original route failure and specialist evidence. The pending route does not move the drone. Approve Summit; the marker resumes from the same point. The scripted Comparison can show the finish immediately via **Receipt** instead of waiting live.
+3. **1:00–1:40** — In **Static vs Adaptive Comparison**, select **Proposal**, then **Receipt**. Show the same incident and the static stop versus Summit receipt. Open Benchmark and explain the denominator, 99 versus 129, and the separate Stress Lab. A stop is not a landing; receipt is not acceptance.
+4. **1:40–2:10** — Open Flight Planning in a fresh profile or clear test session. Show **No estimate**, then turn on synthetic examples, expand matching evidence, apply 0.81 kg, edit it, and show the confirmation gate. No automatic dispatch.
+5. **2:10–3:00** — Questions: show Replay or Stress Lab on request; explain deterministic constraints, experiment isolation and simulated-only limits.
+
+Download the source ZIP and visual evidence before the event hosting expires. The screenshots and short browser clip are not mockups; they were captured from executed builds.

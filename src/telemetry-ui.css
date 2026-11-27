@@ -1,0 +1,28 @@
+.sensor > .sensor-chart { height: auto; aspect-ratio: 268 / 80; }
+.sensor-bound, .sensor-axis-line { fill: none; }
+.sensor-bound.lower { stroke: var(--muted); stroke-dasharray: 1 4; stroke-linecap: round; }
+.sensor-bound.upper { stroke: var(--muted); stroke-dasharray: 6 3; }
+.sensor-axis-line { stroke: var(--muted); }
+.sensor-event path:first-of-type { stroke: var(--orange); stroke-dasharray: 2 3; }
+.sensor-event path:last-of-type, .telemetry-key-event { fill: var(--orange); background: var(--orange); }
+.sensor-pause, .telemetry-key-pause { fill: var(--console-warning, var(--line)); background: var(--console-warning, var(--line)); }
+.sensor-axis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 2.24%; font-variant-numeric: tabular-nums; }
+.sensor-axis span:nth-child(2) { text-align: center; }
+.sensor-axis span:nth-child(3) { text-align: right; }
+.sensor-bounds, .telemetry-key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; }
+.sensor-bounds { margin-top: 6px; }
+.sensor-bounds span, .telemetry-key span { display: inline-flex; align-items: center; gap: 6px; }
+.sensor-bounds i { width: 16px; border-top: 2px dashed var(--muted); }
+.sensor-bounds i.lower { border-top-style: dotted; }
+.sensor-note { margin-top: 6px; }
+.telemetry-key { padding: 8px 17px; border-top: 1px solid var(--line); font-size: 12px; }
+.telemetry-key-event { width: 7px; height: 7px; transform: rotate(45deg); }
+.telemetry-key-pause { width: 14px; height: 9px; border: 1px solid var(--orange); }
+.custody-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px 16px; border-bottom: 1px solid var(--line); }
+.custody-summary dt { color: var(--muted); font-size: 12px; }
+.custody-summary dd { font-weight: 680; overflow-wrap: anywhere; }
+.sensor-history .table-wrap:focus-visible { outline-offset: -3px; }
+.sensor-history td small { display: block; font-size: .78rem; }
+.sensor-history :is(td, th):not(:first-child) { text-align: right; }
+.mission-log .form .btn { justify-self: start; }
+.mission-log .timeline { overflow-wrap: anywhere; }

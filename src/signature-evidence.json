@@ -1,0 +1,9 @@
+{
+  "paired": 336,
+  "initiallyFeasible": 252,
+  "relativeGainPct": 30.303030303030297,
+  "staticDeliveries": 99,
+  "adaptiveDeliveries": 129,
+  "additionalDeliveries": 30,
+  "verifiedTests": 90
+}

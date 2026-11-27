@@ -1,0 +1,5 @@
+.project-signature{display:inline-flex;align-items:center;gap:.5rem;min-width:0;color:var(--sky-secondary);font:.75rem/1.4 var(--font-ui,system-ui,sans-serif)}
+.project-signature img{flex:none;display:block}
+.project-signature strong{color:var(--sky-text);font-weight:650}
+.project-signature-compact{display:flex;justify-content:flex-end;padding:.5rem .75rem;border-top:1px solid var(--sky-line);text-align:right}
+.entrance-signature{max-width:1460px;margin-inline:auto;display:flex;justify-content:flex-end;padding-block:.875rem 1.25rem;border-top:1px solid var(--sky-line)}

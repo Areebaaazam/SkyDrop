@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you cite SkyDrop, use this metadata for the frozen research prototype."
+title: "SkyDrop"
+type: software
+authors:
+  - name: "TechRookies"
+version: "1.0.0"
+commit: "27b50b46cdc6aed18aa79dc3258b2bea688cddf2"
+url: "https://techrookies.nextlevel.ae/skydrop-freeze/"

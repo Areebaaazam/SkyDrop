@@ -2,9 +2,9 @@
 <h1 align="center">SkyDrop</h1>
 <p align="center"><em>Beyond delivery. Engineering resilience into medical drone logistics.</em></p>
 <p align="center">Historical payload recommendations, deterministic specialist reasoning, and interactive failure simulation.</p>
-<p align="center"><a href="https://techrookies.nextlevel.ae/skydrop-freeze/">Live demo</a> · <a href="https://techrookies.nextlevel.ae/skydrop-freeze/#comparison">Interactive comparison</a> · <a href="https://techrookies.nextlevel.ae/skydrop-freeze/#stress-lab">Stress Lab</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="#experimental-results">Results</a> · <a href="#installation">Install</a></p>
+<p align="center"><a href="https://areebaaazam.github.io/SkyDrop/">Live demo</a> · <a href="https://areebaaazam.github.io/SkyDrop/#comparison">Interactive comparison</a> · <a href="https://areebaaazam.github.io/SkyDrop/#stress-lab">Stress Lab</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="#experimental-results">Results</a> · <a href="#installation">Install</a></p>
 
-[![SkyDrop entrance with the interactive conceptual quadrotor](docs/assets/homepage.webp)](https://techrookies.nextlevel.ae/skydrop-freeze/)
+[![SkyDrop entrance with the interactive conceptual quadrotor](docs/assets/homepage.webp)](https://areebaaazam.github.io/SkyDrop/)
 
 ## The problem
 
@@ -91,7 +91,9 @@ flowchart TD
 
 Adaptive recovery produced **30 additional simulated deliveries**, a gain of **11.90 percentage points** or **30.30% relative** to static. Both policies rejected **84 scenarios** at preflight. The deterministic fixture gives both policies the same initial conditions and incidents. Scripted approval applies recommendations in the experiment; operator approval is required in the live console. The static policy is a controlled comparison, not a proxy for all commercial drones. The Stress Lab results are separate and do not change this denominator.
 
-[Protocol and limitations](docs/BENCHMARK.md) · [Original JSON](https://techrookies.nextlevel.ae/skydrop-freeze/benchmark-results.json)
+[Protocol and limitations](docs/BENCHMARK.md) · [Benchmark view](https://areebaaazam.github.io/SkyDrop/#benchmark)
+
+The original NextLevel benchmark JSON is currently unavailable. The GitHub Pages benchmark view runs from the source linked below.
 
 ## Machine learning evaluation
 
@@ -119,7 +121,7 @@ npm ci
 npm run dev
 ```
 
-For the exact source of the deployed demo, download the [frozen source ZIP](https://techrookies.nextlevel.ae/skydrop-freeze/SkyDrop-27b50b4-source.zip).
+The [GitHub Pages demo](https://areebaaazam.github.io/SkyDrop/) was built from [this source revision](https://github.com/Areebaaazam/SkyDrop/tree/20fa21d540f813848e8312b703a9fe167a0076ba). The historical NextLevel freeze archive is currently unavailable.
 
 Open [http://localhost:4000/](http://localhost:4000/). The commands are the same on macOS and Linux. On Windows PowerShell, use `npm.cmd` if script execution blocks `npm.ps1`. The build and test commands were run on Linux; Windows and macOS were not re-tested for this publication pass.
 
@@ -154,7 +156,7 @@ SkyDrop/
 
 The frozen production build (`27b50b4`) passed **90 Node tests**, **228 critical Chromium assertions**, and **100 production-build browser checks**. The Vite build passed with a size warning for the optional Three.js chunk. These are separate suites, not 418 unit tests. The repository workflow runs tests, builds the app, and checks the benchmark checksum on each push and pull request.
 
-[Frozen test output](https://techrookies.nextlevel.ae/skydrop-freeze/node-tests.txt) · [Build output](https://techrookies.nextlevel.ae/skydrop-freeze/build.log)
+The historical NextLevel test and build logs are currently unavailable. See the installation section for instructions to run the tests and build locally.
 
 ## Security and privacy
 
